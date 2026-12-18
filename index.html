@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>HIRAYA AI Crop Disease Detection</title>
+
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* LOGIN SCREEN */
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+      linear-gradient(rgba(5,40,19,.48),rgba(5,40,19,.58)),
+      url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920")
+      center/cover no-repeat;
+    font-family: 'Inter', sans-serif;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 42px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 25px;
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    color: #17472c;
+}
+
+.login-logo {
+    display: block;
+    width: 210px;
+    max-width: 80%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.login-subtitle {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 5px 0 30px;
+}
+
+.login-description {
+    margin-bottom: 20px;
+}
+
+.login-input-group {
+    position: relative;
+    margin: 15px auto;
+    max-width: 520px;
+}
+
+.login-input-group input {
+    width: 100%;
+    padding: 18px 55px;
+    border: 1px solid white;
+    border-radius: 13px;
+    background: rgba(255,255,255,.85);
+    font-size: 16px;
+    outline: none;
+    color: #17472c;
+    box-sizing: border-box;
+}
+
+.login-input-group input:focus {
+    border-color: #238a43;
+    box-shadow: 0 0 0 3px rgba(35,138,67,.15);
+}
+
+.login-input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 21px;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+#loginButton {
+    width: 100%;
+    max-width: 520px;
+    padding: 18px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg,#319b43,#12632d);
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#loginButton:hover {
+    filter: brightness(1.1);
+}
+
+#loginMessage {
+    min-height: 20px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-notice {
+    margin-top: 24px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.login-features {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.login-feature {
+    padding: 13px 7px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 12px;
+    background: rgba(255,255,255,.25);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.login-feature strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.login-footer {
+    margin-top: 22px;
+    font-size: 12px;
+}
+
+#app[hidden],
+#loginScreen[hidden] {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+    .login-card {
+        padding: 28px 18px;
+    }
+
+    .login-logo {
+        width: 170px;
+    }
+
+    .login-features {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-height:900px) {
+    #loginScreen {
+        padding: 10px 18px;
+    }
+
+    .login-card {
+        max-width: 640px;
+        padding: 18px 30px;
+    }
+
+    .login-logo {
+        width: 130px;
+    }
+
+    .login-subtitle {
+        font-size: 14px;
+        line-height: 1.3;
+        margin: 3px 0 12px;
+    }
+
+    .login-description {
+        margin-bottom: 10px;
+    }
+
+    .login-input-group {
+        margin: 8px auto;
+    }
+
+    .login-input-group input {
+        padding: 11px 48px;
+        font-size: 15px;
+    }
+
+    .login-input-icon {
+        font-size: 18px;
+    }
+
+    #togglePassword {
+        font-size: 17px;
+    }
+
+    #loginButton {
+        padding: 11px;
+        margin-top: 8px;
+        font-size: 16px;
+    }
+
+    #loginMessage {
+        min-height: 18px;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
+    .login-notice {
+        margin-top: 12px;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .login-features {
+        gap: 7px;
+        margin-top: 14px;
+    }
+
+    .login-feature {
+        padding: 7px 5px;
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .login-feature strong {
+        margin-bottom: 2px;
+        font-size: 11px;
+    }
+
+    .login-footer {
+        margin-top: 12px;
+        font-size: 11px;
+    }
+}
+
+@media(max-height:650px) {
+    #loginScreen {
+        padding: 6px 12px;
+    }
+
+    .login-card {
+        padding: 12px 24px;
+    }
+
+    .login-logo {
+        width: 95px;
+    }
+
+    .login-subtitle {
+        font-size: 13px;
+        line-height: 1.2;
+        margin: 2px 0 7px;
+    }
+
+    .login-description {
+        margin-bottom: 6px;
+    }
+
+    .login-input-group {
+        margin: 5px auto;
+    }
+
+    .login-input-group input {
+        padding: 9px 45px;
+        font-size: 14px;
+    }
+
+    #loginButton {
+        padding: 9px;
+        margin-top: 6px;
+        font-size: 15px;
+    }
+
+    #loginMessage {
+        min-height: 16px;
+        margin-top: 4px;
+        font-size: 12px;
+    }
+
+    .login-notice {
+        margin-top: 8px;
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    .login-features {
+        gap: 5px;
+        margin-top: 10px;
+    }
+
+    .login-feature {
+        padding: 5px 4px;
+        font-size: 9px;
+        line-height: 1.25;
+    }
+
+    .login-feature strong {
+        margin-bottom: 1px;
+        font-size: 10px;
+    }
+
+    .login-footer {
+        margin-top: 8px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HIRAYA LOGIN SCREEN -->
+<section id="loginScreen">
+
+    <div class="login-card">
+
+        <img class="login-logo" src="hiraya-login-logo.png" alt="HIRAYA AI-Based Crop Disease Detection and Classification System">
+
+        <div class="login-subtitle">
+            AI-Based Crop Disease Detection<br>
+            and Classification System<br>
+            using Computer Vision
+        </div>
+
+        <p class="login-description">
+            Please sign in to access your account
+        </p>
+
+        <form id="loginForm">
+
+            <div class="login-input-group">
+                <span class="login-input-icon">🪪</span>
+                <input
+                    type="text"
+                    id="employeeID"
+                    placeholder="Employee ID"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <div class="login-input-group">
+                <span class="login-input-icon">🔒</span>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required>
+
+                <button type="button" id="togglePassword">
+                    👁
+                </button>
+            </div>
+
+            <button type="submit" id="loginButton">
+                Login &nbsp; →
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <div class="login-notice">
+            🛡️ Authorized personnel only.<br>
+            All access is monitored and recorded.
+        </div>
+
+        <div class="login-features">
+
+            <div class="login-feature">
+                <strong>🎯 AI Detection</strong>
+                Advanced deep learning models.
+            </div>
+
+            <div class="login-feature">
+                <strong>📊 Smart Analytics</strong>
+                Detailed reports and insights.
+            </div>
+
+            <div class="login-feature">
+                <strong>🌱 Crop Support</strong>
+                Multiple crop classification.
+            </div>
+
+            <div class="login-feature">
+                <strong>🤖 AgriBot</strong>
+                Disease and treatment assistant.
+            </div>
+
+        </div>
+
+        <div class="login-footer">
+            © 2026 Hiraya System. All rights reserved.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXISTING HIRAYA MAIN DASHBOARD -->
+<div class="frame-outer">
+<div class="frame-inner">
+
+<div id="app" hidden>
+
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-logo" id="brandLogo"></div>
+
+      <div class="brand-text">
+        <div class="brand-name">HIRAYA</div>
+        <div class="brand-sub">
+          AI-Based Crop Disease<br>
+          Detection &amp; Classification
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-scroll" id="navScroll"></div>
+
+    <div class="sidebar-status">
+      <div class="st-title">SYSTEM STATUS</div>
+      <div class="st-row"><span class="st-dot"></span>System Online</div>
+      <div class="st-row"><span class="st-dot"></span>AI Model — YOLOv8 Active</div>
+      <div class="st-row"><span class="st-dot"></span>Camera — Live Feed Ready</div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-profile">
+        <div class="avatar">A</div>
+        <div class="sidebar-user-info">
+          <div class="u-name">Admin</div>
+          <div class="u-role">Administrator</div>
+        </div>
+      </div>
+      <button type="button" class="switch-account-btn" id="switchAccountBtn">Switch account</button>
+    </div>
+
+  </aside>
+
+  <div class="main">
+
+    <div class="topbar">
+      <button class="icon-btn menu-toggle" id="menuBtn"></button>
+
+      <div class="topbar-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="sub" id="pageSub">
+          Overview of crop disease detection
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notifBtn">
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" id="themeBtn"></button>
+      </div>
+    </div>
+
+    <div class="view" id="view"></div>
+
+  </div>
+
+</div>
+</div>
+</div>
+
+<div id="toast"></div>
+
+
+<!-- EXISTING DASHBOARD JAVASCRIPT -->
+<script src="scripts.js" defer></script>
+
+
+<!-- LOGIN JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const loginForm = document.getElementById("loginForm");
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboard = document.getElementById("app");
+
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const message = document.getElementById("loginMessage");
+    const employeeIDInput = document.getElementById("employeeID");
+    const switchAccountButton = document.getElementById("switchAccountBtn");
+
+    // Show / Hide password
+    togglePassword.addEventListener("click", function() {
+        const isHidden = passwordInput.type === "password";
+
+        passwordInput.type = isHidden ? "text" : "password";
+        togglePassword.textContent = isHidden ? "🙈" : "👁";
+    });
+
+    switchAccountButton.addEventListener("click", function() {
+        sessionStorage.removeItem("hirayaRole");
+        sessionStorage.removeItem("hirayaUser");
+        sessionStorage.removeItem("hirayaEmployeeID");
+        loginForm.reset();
+        message.textContent = "";
+        loginScreen.hidden = false;
+        dashboard.hidden = true;
+        employeeIDInput.focus();
+    });
+
+    // Login validation
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const employeeID =
+            document.getElementById("employeeID").value.trim().toUpperCase();
+
+        const password = passwordInput.value;
+
+        const account = AUTH_ACCOUNTS[employeeID];
+
+        if (account && password === getAccountPassword(account)) {
+
+            message.style.color = "#16803a";
+            message.textContent = "Login successful! Opening HIRAYA...";
+
+            sessionStorage.setItem("hirayaRole", account.role);
+            sessionStorage.setItem("hirayaUser", account.name);
+            sessionStorage.setItem("hirayaEmployeeID", employeeID);
+            if (typeof window.applyUserRole === "function") {
+                window.applyUserRole(account.role);
+            }
+
+            setTimeout(function() {
+
+                loginScreen.hidden = true;
+                dashboard.hidden = false;
+
+                // Allow the existing dashboard to initialize
+                window.dispatchEvent(new Event("resize"));
+
+            }, 700);
+
+        } else {
+
+            message.style.color = "#d32f2f";
+            message.textContent = "Invalid Employee ID or Password.";
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
